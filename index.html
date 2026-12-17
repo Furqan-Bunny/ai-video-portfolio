@@ -3,102 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Furqan Saify | AI Video Ads and Stories</title>
-<meta name="description" content="AI-made direct-response video ads with multiple openers and short narrated stories, built with an agent-driven pipeline by Furqan Saify.">
+<title>Furqan Saify, AI video ad editor</title>
+<meta name="description" content="Direct-response video ads built with AI, each cut with several openers on one shared body, plus narrated short stories.">
+<meta property="og:title" content="Furqan Saify, AI video ad editor">
+<meta property="og:description" content="Direct-response video ads built with AI, each cut with several openers on one shared body.">
+<meta property="og:image" content="https://furqan-bunny.github.io/ai-video-portfolio/p/adA_fountain_pas_h2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#555;--acc:#ff4a1c;--card:#f4f2ef}
-@media(prefers-color-scheme:dark){:root{--bg:#120d0b;--ink:#f4efe9;--mute:#b9aea4;--acc:#ff6a3f;--card:#1d1613}}
+:root{
+ --cobalt:#2340f5; --cobalt-d:#1a2fc4; --ink:#0d1530; --paper:#ffffff; --mist:#eef1fb;
+ --mark:#ffd84a; --grey:#5b6482; --rule:#d9def0;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--acc);color:#fff;padding:48px 20px 40px}
-.w{max-width:1240px;margin:0 auto}
-h1{font:800 clamp(36px,6vw,56px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
-header p{margin:0 0 6px;max-width:64ch;font-size:17px}
-header a{color:#fff}
-main{padding:20px 16px 56px}
-h2{font:800 32px/1.1 "Sofia Sans Condensed",sans-serif;margin:44px 0 8px}
-.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
-figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
-iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:10px;background:#000;display:block}
-figcaption{padding:10px 4px 2px}
-figcaption b{display:block}
-figcaption span{color:var(--mute);font-size:14px}
-figcaption a{color:var(--acc);font-size:14px}
-ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
-ol.steps li{background:var(--card);border-radius:12px;padding:16px}
-ol.steps b{display:block;color:var(--acc);font-size:18px;margin-bottom:4px}
-.shot img{width:100%;border-radius:12px;display:block}
-.shot p{color:var(--mute);font-size:14px}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:8px}
-.nums div{background:var(--card);border-radius:12px;padding:16px}
-.nums strong{font:800 34px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);display:block;margin-bottom:6px}
-footer{border-top:1px solid var(--card);padding:28px 16px;color:var(--mute);font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Archivo",system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.display{font-stretch:125%;font-weight:850;line-height:.98;letter-spacing:-.01em;margin:0}
+h2.display{font-size:clamp(34px,4.4vw,52px)}
+h3{font-stretch:112%;font-weight:800;font-size:24px;line-height:1.15;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}
+
+/* top bar */
+.bar{background:var(--cobalt);color:#fff}
+.bar .w{display:flex;align-items:center;gap:24px;height:68px}
+.bar .me{font-stretch:125%;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:26px}
+.bar nav a{text-decoration:none;opacity:.8;font-size:15px}
+.bar nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;background:var(--mark);color:var(--ink);border:0;cursor:pointer}
+.pill.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media(max-width:760px){.bar nav{display:none}}
+
+/* hero = the edit bay */
+.bay{background:var(--cobalt);color:#fff;padding:48px 0 56px;position:relative}
+.bay .top{display:grid;grid-template-columns:1fr 290px;gap:64px;align-items:center}
+.bay h1{font-size:clamp(42px,6.2vw,80px)}
+.bay .lede{font-size:19px;max-width:44ch;margin-top:24px;color:#dfe4ff}
+.bay .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.phone{position:relative;aspect-ratio:9/16;border-radius:34px;background:#000;padding:8px;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 40px 70px -20px rgba(5,10,60,.7)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:27px;display:block;background:#000}
+.phone .snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(13,21,48,.72);color:#fff;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.bay .phone{z-index:2}
+@media(max-width:880px){.bay .top{grid-template-columns:1fr}.bay .phone{max-width:280px;width:100%;margin:8px auto 0}}
+
+/* timeline */
+.tl{background:var(--ink);color:#fff;padding:64px 0 64px}
+.tl .w{position:relative}
+.tl .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #34406b;background:transparent;color:#c8cfee;cursor:pointer;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
+.tl .about{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.tl .about p{color:#aab3d6;max-width:60ch}
+.tl .about b{color:#fff;font-weight:600}
+.track{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;position:relative}
+.hooks{display:grid;gap:8px}
+.hook{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:64px;padding:6px 14px 6px 6px;border-radius:10px;border:0;background:#1c2648;color:#fff;cursor:pointer;transition:background .15s}
+.hook img{width:40px;height:52px;object-fit:cover;border-radius:6px;flex:none}
+.hook span{font-weight:600;font-size:15px;line-height:1.25}
+.hook small{display:block;font-weight:400;color:#93a0cc;font-size:13px}
+.hook:hover{background:#26325c}
+.hook[aria-pressed=true]{background:var(--mark);color:var(--ink)}
+.hook[aria-pressed=true] small{color:#4b4320}
+.body{border-radius:10px;overflow:hidden;position:relative;background:#1c2648 center/cover no-repeat;min-height:120px}
+.body::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,21,48,.55),rgba(13,21,48,.1))}
+.body span{position:absolute;left:16px;bottom:14px;z-index:1;font-weight:600;font-size:15px}
+.body small{display:block;font-weight:400;color:#d4daf5;font-size:13px}
+.head-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;margin-bottom:8px;font-size:13px;color:#7f8bb8}
+.playhead{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--mark);left:0;pointer-events:none;z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.playhead::before{content:"";position:absolute;top:-6px;left:-6px;width:14px;height:10px;background:var(--mark);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(max-width:760px){
+ .track,.head-row{grid-template-columns:1fr}
+ .head-row span:last-child{display:none}
+ .hooks{grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+ .hook{scroll-snap-align:start}
+ .playhead{display:none}
+}
+
+section{padding:110px 0 0}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.lead p{color:var(--grey);font-size:18px;max-width:50ch}
+@media(max-width:820px){.lead{grid-template-columns:1fr;gap:16px}}
+
+/* stories */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.story{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;background:var(--mist);border-radius:28px;padding:22px}
+.story .phone{padding:6px;border-radius:26px;box-shadow:none}
+.story .phone video{border-radius:21px}
+.story p{color:var(--grey);margin:10px 0 14px}
+.story .len{font-size:14px;font-weight:600;color:var(--cobalt)}
+@media(max-width:1000px){.stories{grid-template-columns:1fr}}
+@media(max-width:560px){.story{grid-template-columns:1fr}.story .phone{max-width:240px;margin:0 auto;width:100%}}
+
+/* process: a real sequence */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;padding:22px 18px 0 0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;margin:-38px 0 18px}
+.steps li:first-child::before{background:var(--cobalt)}
+.steps b{display:block;font-stretch:112%;font-weight:800;font-size:18px;line-height:1.2;margin-bottom:6px}
+.steps p{color:var(--grey);font-size:15px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:46px}}
+@media(max-width:560px){.steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);padding-left:26px;row-gap:28px}.steps li{padding:0}.steps li::before{position:absolute;left:-42px;top:-2px;margin:0}}
+
+/* QC */
+.qc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
+.qc figure{margin:0}
+.qc img{width:100%;display:block;border-radius:14px}
+.qc figcaption{font-size:14px;color:var(--grey);margin-top:10px}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--grey)}
+.checks li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:5px;background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230d1530' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.qc{grid-template-columns:1fr}}
+
+/* contact */
+.end{margin-top:120px;background:var(--cobalt);color:#fff;padding:84px 0}
+.end .w{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.end p{color:#dfe4ff;font-size:19px;margin-top:16px;max-width:40ch}
+.end .acts{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:var(--cobalt-d);color:#b9c3ff;font-size:14px;padding:22px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1>AI video ads and stories, made by directing an agent</h1>
-<p>I'm Furqan Saify. I build video ads and short stories with a pipeline I run through Claude Code: script, images, clips, voice, music, captions, cut and QC. Every ad ships with several openers.</p>
-<p><a href="mailto:furqansaify21@gmail.com">furqansaify21@gmail.com</a> &middot; <a href="https://purlus.com">purlus.com</a></p>
+
+<div class="bar"><div class="w">
+<a class="me" href="#top">Furqan Saify</a>
+<nav><a href="#ads">Ads</a><a href="#stories">Stories</a><a href="#process">Process</a></nav>
+<a class="pill" href="mailto:furqansaify21@gmail.com">Email me</a>
+</div></div>
+
+<header class="bay" id="top"><div class="w top">
+<div>
+<h1 class="display">Ads cut four ways, so the winner shows up in testing.</h1>
+<p class="lede">I make direct-response video ads and short stories with AI, directing Claude Code from the first frame to the final export. Every ad gets several openers on one shared body.</p>
+<div class="acts"><a class="pill" href="#ads">Try the openers</a><a class="pill line" href="#process">See the process</a></div>
+</div>
+<div class="phone"><video id="main" playsinline preload="metadata"></video><button class="snd" id="snd" type="button">Play with sound</button></div>
 </div></header>
 
-<main class="w">
-<h2>Direct-response ads</h2>
-<p class="lead">Spec ads for Whisker Well, a made-up cat water fountain brand. Same body, different openers, so each hook can be tested on its own. 9:16, 720x1280, word-timed captions, loudness set to -14 LUFS.</p>
-<div class="grid" id="ads"></div>
+<div class="tl" id="ads"><div class="w">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="about"><p id="about"></p></div>
+<div class="head-row"><span>Openers, pick one</span><span>Shared body</span></div>
+<div class="track" id="track">
+<div class="hooks" id="hooks"></div>
+<div class="body" id="body"><span id="bodylbl"></span></div>
+<div class="playhead" id="ph" hidden></div>
+</div>
+</div></div>
 
-<h2>Narrated stories</h2>
-<p class="lead">Two short stories in the faceless-channel format: a cold open, a turn, and a last line that lands.</p>
-<div class="grid" id="stories"></div>
+<main>
+<section id="stories"><div class="w">
+<div class="lead">
+<h2 class="display">Stories that hold to the last line</h2>
+<p>Narrated shorts in the faceless-channel format. A cold open in the first second, one turn, and an ending that pays it off.</p>
+</div>
+<div class="stories" id="storylist"></div>
+</div></section>
 
-<h2>How each video is made</h2>
-<p class="lead">I give the agent the brief and check every step before the next one runs. Images are approved before any clip is made, because video is the expensive step.</p>
+<section id="process"><div class="w">
+<div class="lead">
+<h2 class="display">Images first, video last</h2>
+<p>Video is the expensive step, so nothing is animated until its frame is approved. I direct the agent stage by stage and check what comes back before the next one runs.</p>
+</div>
 <ol class="steps">
-<li><b>Script and shot list</b>The agent turns the brief into a timed script, one line per shot, plus the openers.</li>
-<li><b>Images first</b>Cast, places and product frames are generated and reviewed. Wrong product shape or bad hands get fixed here.</li>
-<li><b>Clips</b>Approved frames are animated into 5-second clips. Each clip is checked for morphing, faces, hands and stray text.</li>
-<li><b>Voice and music</b>One voice per character, plus a music bed sized to the cut.</li>
-<li><b>Cut</b>The agent cuts on the words with word-timed captions, end card and one file per opener.</li>
-<li><b>QC</b>Frame sheets, safe zone, loudness and true peak are checked on every export before delivery.</li>
+<li><b>Script from the brief</b><p>A timed script, one line per shot, with the openers written alongside.</p></li>
+<li><b>Frames approved</b><p>Cast, places and product shots generated and checked for shape, hands and faces.</p></li>
+<li><b>Clips animated</b><p>Each approved frame becomes a clip, checked as it lands for morphing and stray text.</p></li>
+<li><b>Voice and music</b><p>One voice per character, a music bed cut to the edit and ducked under speech.</p></li>
+<li><b>Cut on the words</b><p>Word-timed captions, end card, and one export per opener on the same body.</p></li>
+<li><b>QC and delivery</b><p>Frame sheets, safe zone, loudness and true peak on every file before it goes out.</p></li>
 </ol>
+</div></section>
 
-<h2>QC I run on every export</h2>
-<div class="shot">
-<img src="openers.jpg" alt="Contact sheet of five ad openers, eight frames each, showing caption placement and frame quality" loading="lazy">
-<p>Openers side by side at 2 frames a second: caption position, pacing and the hand-off into the body.</p>
-<img src="qc_sheet.jpg" alt="Full-ad frame sheet used to check every second of an ad for glitches" loading="lazy">
-<p>Full-ad sheet at 1 frame a second, used to catch morphing, frozen water and stray text before anything goes out.</p>
+<section><div class="w qc">
+<figure>
+<img src="p/qc_strip.jpg" alt="Eight frames from one opener sampled twice a second, showing caption placement and the hand-off into the body" loading="lazy">
+<figcaption>An opener sampled twice a second, the sheet I check before an ad is delivered.</figcaption>
+</figure>
+<div>
+<h2 class="display">Fix first, re&#8209;roll last</h2>
+<ul class="checks">
+<li><span><b>Trim or cover first.</b> A weak shot gets trimmed or covered with b-roll before anything is regenerated.</span></li>
+<li><span><b>Re-rolls name the fault.</b> The prompt says what went wrong, and three tries is the limit.</span></li>
+<li><span><b>Openers reuse the body.</b> Only the first few seconds are new for each variant.</span></li>
+<li><span><b>Audio measured.</b> Mixed to -14 LUFS with true peak under -1 dB.</span></li>
+</ul>
 </div>
-
-<h2>Cost-aware by design</h2>
-<div class="nums">
-<div><strong>Images before video</strong>Nothing is animated until the frame is approved.</div>
-<div><strong>Fix before re-roll</strong>Trim, cover with b-roll or re-sync first. A re-roll carries the fault in its prompt.</div>
-<div><strong>Openers reuse the body</strong>Only the first 5-10 seconds are new per variant.</div>
-</div>
+</div></section>
 </main>
 
-<footer><div class="w">Whisker Well is a fictional brand created for these samples. Its claims and figures are illustrative, not real results.</div></footer>
+<div class="end"><div class="w">
+<div><h2 class="display">Send me a brief.</h2><p>I'll turn it into a finished ad with openers, ready for review.</p></div>
+<div class="acts"><a class="pill" href="mailto:furqansaify21@gmail.com">furqansaify21@gmail.com</a><a class="pill line" href="https://purlus.com">purlus.com</a></div>
+</div></div>
+<footer><div class="w">Whisker Well is a fictional brand created for these spec ads. Claims and figures in them are illustrative.</div></footer>
 
 <script>
 {
 const ads=[
-["1tZt0ZGTZKHhPIcAUjIJVJfA9iNO_Q4U9","Ad A, opener 1","Problem, agitate, solve. Dehydration hook. 25s"],
-["1I_6GgqohpLVKYMD093_UdYzSN_vz5R4v","Ad A, opener 2","Same body, tap-water hook. 25s"],
-["1K-AvwP7MExWS7ogAlP8soXTtGw-HNeoB","Ad A, opener 3","Same body, vet-led hook. 24s"],
-["1z2B1ADVGEAyZqmBZomcVtReX4GxS-X4C","Ad A, opener 4","Same body, owner confession hook. 25s"],
-["1I_ci_3qR7Vgtx-2HMBZJXyESsJzhFlQ0","Ad B, opener 1","Before and after. 22s"],
-["19g5Buy_j90Qyd2_LYWojF3eSRt4cqYrF","Ad B, opener 2","Same body, bowl vs fountain hook. 22s"],
-["13sNc16ewGDke-sX1EjKlBrO-KFgorHMB","Ad B, opener 3","Same body, social proof hook. 22s"]];
-const stories=[
-["1oyF7PXUblsAMi2W-Her6NL8LkIE6kxdc","The Radio","Horror short. 37s"],
-["1hxs_BXAMVXuHSkGL44RvEzuPjPIhUAUv","The Kite","Emotional short. 41s"]];
-const card=([id,t,d])=>`<figure><iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay" loading="lazy" title="${t}"></iframe><figcaption><b>${t}</b><span>${d}</span><br><a href="https://drive.google.com/file/d/${id}/view">Open in Drive</a></figcaption></figure>`;
-document.getElementById('ads').innerHTML=ads.map(card).join('');
-document.getElementById('stories').innerHTML=stories.map(card).join('');
+ {id:"adA_fountain_pas",name:"Ad A: problem and fix",len:"25 seconds, 4 openers",
+  about:"Names a problem owners don't notice, makes it felt, then shows the fountain as the fix.",
+  hooks:[["h1","Your cat is dehydrated","Direct callout"],["h2","Tap water beats the bowl?","Curiosity"],["h3","What vets know","Authority"],["h4","2 years of stale water","Owner confession"]]},
+ {id:"adB_fountain_beforeafter",name:"Ad B: before and after",len:"22 seconds, 3 openers",
+  about:"The same cat a week apart. The change carries the pitch and the product is the reason for it.",
+  hooks:[["h1","1 week apart","Transformation"],["h2","Bowl vs fountain","Side by side"],["h3","40,000 owners switched","Social proof"]]}
+];
+const stories=[["story1_radio","The Radio","A radio turns itself on at 3:07 every night. One man finally listens to what it's saying.","Horror, 37 seconds"],
+ ["story2_kite","The Kite","A father keeps a kite on the wall for years. This is the day it flies.","Drama, 41 seconds"]];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const $=id=>document.getElementById(id);
+const main=$("main"),snd=$("snd"),ph=$("ph"),track=$("track");
+let cur=0;
+
+function load(src,poster,autoplay){
+ main.poster=poster;main.src=src;main.load();
+ if(autoplay){main.muted=false;main.play().then(()=>snd.hidden=true).catch(()=>{snd.hidden=false})}
+}
+function pickHook(i,j,play){
+ const a=ads[i],h=a.hooks[j];
+ document.querySelectorAll(".hook").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===j)));
+ load(`v/${a.id}_${h[0]}.mp4`,`p/${a.id}_${h[0]}.jpg`,play);
+}
+function pickAd(i,play){
+ cur=i;const a=ads[i];
+ document.querySelectorAll(".tab").forEach((t,k)=>t.setAttribute("aria-selected",String(k===i)));
+ $("about").innerHTML=`<b>${esc(a.len)}.</b> ${esc(a.about)}`;
+ $("hooks").innerHTML=a.hooks.map((h,j)=>`<button class="hook" type="button" aria-pressed="false" data-j="${j}"><img src="p/${a.id}_${h[0]}.jpg" alt=""><span>${esc(h[1])}<small>${esc(h[2])}</small></span></button>`).join("");
+ $("body").style.backgroundImage=`url(p/${a.id}_body.jpg)`;
+ $("bodylbl").innerHTML=`Same body under every opener<small>Product, proof and offer</small>`;
+ $("hooks").querySelectorAll(".hook").forEach(b=>b.addEventListener("click",()=>{pickHook(cur,+b.dataset.j,true);{const ph2=document.querySelector(".bay .phone"),r=ph2.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)ph2.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}}));
+ pickHook(i,0,play);
+}
+$("tabs").innerHTML=ads.map((a,i)=>`<button class="tab" role="tab" type="button" aria-selected="false">${esc(a.name)}</button>`).join("");
+document.querySelectorAll(".tab").forEach((t,i)=>t.addEventListener("click",()=>pickAd(i,false)));
+snd.addEventListener("click",()=>{main.muted=false;main.controls=true;main.play().catch(()=>{});snd.hidden=true});
+main.addEventListener("play",()=>{main.controls=true;snd.hidden=true;document.querySelectorAll("main video").forEach(v=>v.pause())});
+main.addEventListener("timeupdate",()=>{
+ if(!main.duration)return;ph.hidden=false;
+ ph.style.left=(main.currentTime/main.duration*track.clientWidth)+"px";
+});
+pickAd(0,false);
+
+$("storylist").innerHTML=stories.map(s=>`<article class="story"><div class="phone"><video src="v/${s[0]}.mp4" poster="p/${s[0]}.jpg" controls playsinline preload="none"></video></div><div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><span class="len">${esc(s[3])}</span></div></article>`).join("");
+document.querySelectorAll("main video").forEach(v=>v.addEventListener("play",()=>{main.pause();document.querySelectorAll("main video").forEach(o=>{if(o!==v)o.pause()})}));
 }
 </script>
 </body>
