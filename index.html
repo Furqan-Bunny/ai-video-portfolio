@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Furqan Saify | AI Video Ads and Stories</title>
+<meta name="description" content="AI-made direct-response video ads with multiple openers and short narrated stories, built with an agent-driven pipeline by Furqan Saify.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#555;--acc:#ff4a1c;--card:#f4f2ef}
+@media(prefers-color-scheme:dark){:root{--bg:#120d0b;--ink:#f4efe9;--mute:#b9aea4;--acc:#ff6a3f;--card:#1d1613}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:48px 20px 40px}
+.w{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(36px,6vw,56px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0 0 6px;max-width:64ch;font-size:17px}
+header a{color:#fff}
+main{padding:20px 16px 56px}
+h2{font:800 32px/1.1 "Sofia Sans Condensed",sans-serif;margin:44px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
+iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:10px;background:#000;display:block}
+figcaption{padding:10px 4px 2px}
+figcaption b{display:block}
+figcaption span{color:var(--mute);font-size:14px}
+figcaption a{color:var(--acc);font-size:14px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+ol.steps li{background:var(--card);border-radius:12px;padding:16px}
+ol.steps b{display:block;color:var(--acc);font-size:18px;margin-bottom:4px}
+.shot img{width:100%;border-radius:12px;display:block}
+.shot p{color:var(--mute);font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:8px}
+.nums div{background:var(--card);border-radius:12px;padding:16px}
+.nums strong{font:800 34px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);display:block;margin-bottom:6px}
+footer{border-top:1px solid var(--card);padding:28px 16px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>AI video ads and stories, made by directing an agent</h1>
+<p>I'm Furqan Saify. I build video ads and short stories with a pipeline I run through Claude Code: script, images, clips, voice, music, captions, cut and QC. Every ad ships with several openers.</p>
+<p><a href="mailto:furqansaify21@gmail.com">furqansaify21@gmail.com</a> &middot; <a href="https://purlus.com">purlus.com</a></p>
+</div></header>
+
+<main class="w">
+<h2>Direct-response ads</h2>
+<p class="lead">Spec ads for Whisker Well, a made-up cat water fountain brand. Same body, different openers, so each hook can be tested on its own. 9:16, 720x1280, word-timed captions, loudness set to -14 LUFS.</p>
+<div class="grid" id="ads"></div>
+
+<h2>Narrated stories</h2>
+<p class="lead">Two short stories in the faceless-channel format: a cold open, a turn, and a last line that lands.</p>
+<div class="grid" id="stories"></div>
+
+<h2>How each video is made</h2>
+<p class="lead">I give the agent the brief and check every step before the next one runs. Images are approved before any clip is made, because video is the expensive step.</p>
+<ol class="steps">
+<li><b>Script and shot list</b>The agent turns the brief into a timed script, one line per shot, plus the openers.</li>
+<li><b>Images first</b>Cast, places and product frames are generated and reviewed. Wrong product shape or bad hands get fixed here.</li>
+<li><b>Clips</b>Approved frames are animated into 5-second clips. Each clip is checked for morphing, faces, hands and stray text.</li>
+<li><b>Voice and music</b>One voice per character, plus a music bed sized to the cut.</li>
+<li><b>Cut</b>The agent cuts on the words with word-timed captions, end card and one file per opener.</li>
+<li><b>QC</b>Frame sheets, safe zone, loudness and true peak are checked on every export before delivery.</li>
+</ol>
+
+<h2>QC I run on every export</h2>
+<div class="shot">
+<img src="openers.jpg" alt="Contact sheet of five ad openers, eight frames each, showing caption placement and frame quality" loading="lazy">
+<p>Openers side by side at 2 frames a second: caption position, pacing and the hand-off into the body.</p>
+<img src="qc_sheet.jpg" alt="Full-ad frame sheet used to check every second of an ad for glitches" loading="lazy">
+<p>Full-ad sheet at 1 frame a second, used to catch morphing, frozen water and stray text before anything goes out.</p>
+</div>
+
+<h2>Cost-aware by design</h2>
+<div class="nums">
+<div><strong>Images before video</strong>Nothing is animated until the frame is approved.</div>
+<div><strong>Fix before re-roll</strong>Trim, cover with b-roll or re-sync first. A re-roll carries the fault in its prompt.</div>
+<div><strong>Openers reuse the body</strong>Only the first 5-10 seconds are new per variant.</div>
+</div>
+</main>
+
+<footer><div class="w">Whisker Well is a fictional brand created for these samples. Its claims and figures are illustrative, not real results.</div></footer>
+
+<script>
+{
+const ads=[
+["1tZt0ZGTZKHhPIcAUjIJVJfA9iNO_Q4U9","Ad A, opener 1","Problem, agitate, solve. Dehydration hook. 25s"],
+["1I_6GgqohpLVKYMD093_UdYzSN_vz5R4v","Ad A, opener 2","Same body, tap-water hook. 25s"],
+["1K-AvwP7MExWS7ogAlP8soXTtGw-HNeoB","Ad A, opener 3","Same body, vet-led hook. 24s"],
+["1z2B1ADVGEAyZqmBZomcVtReX4GxS-X4C","Ad A, opener 4","Same body, owner confession hook. 25s"],
+["1I_ci_3qR7Vgtx-2HMBZJXyESsJzhFlQ0","Ad B, opener 1","Before and after. 22s"],
+["19g5Buy_j90Qyd2_LYWojF3eSRt4cqYrF","Ad B, opener 2","Same body, bowl vs fountain hook. 22s"],
+["13sNc16ewGDke-sX1EjKlBrO-KFgorHMB","Ad B, opener 3","Same body, social proof hook. 22s"]];
+const stories=[
+["1oyF7PXUblsAMi2W-Her6NL8LkIE6kxdc","The Radio","Horror short. 37s"],
+["1hxs_BXAMVXuHSkGL44RvEzuPjPIhUAUv","The Kite","Emotional short. 41s"]];
+const card=([id,t,d])=>`<figure><iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay" loading="lazy" title="${t}"></iframe><figcaption><b>${t}</b><span>${d}</span><br><a href="https://drive.google.com/file/d/${id}/view">Open in Drive</a></figcaption></figure>`;
+document.getElementById('ads').innerHTML=ads.map(card).join('');
+document.getElementById('stories').innerHTML=stories.map(card).join('');
+}
+</script>
+</body>
+</html>
